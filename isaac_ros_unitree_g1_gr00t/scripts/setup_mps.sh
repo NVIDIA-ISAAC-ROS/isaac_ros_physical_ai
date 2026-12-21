@@ -19,9 +19,11 @@
 # Start the NVIDIA CUDA MPS (Multi-Process Service) daemon.
 #
 # MPS allows multiple CUDA processes to share the GPU with guaranteed thread
-# partitioning.  This is required when running a lightweight policy (e.g. AGILE
-# at 200 Hz) alongside a heavy model (e.g. GR00T) so that the heavy model does
-# not starve the low-latency one.
+# partitioning.  This is required when running a real-time GPU control-loop
+# policy (e.g. reference_motion_tracking or a custom GPU policy) alongside a
+# heavy model (e.g. GR00T) so that the heavy model does not starve the
+# low-latency one.  The default AGILE balancing policy runs on the CPU and does
+# not require MPS.
 #
 # Usage:
 #   sudo ./setup_mps.sh          # start MPS

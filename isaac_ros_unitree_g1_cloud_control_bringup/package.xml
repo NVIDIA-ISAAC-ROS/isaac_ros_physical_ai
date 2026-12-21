@@ -20,7 +20,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>isaac_ros_unitree_g1_cloud_control_bringup</name>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
   <description>
     Top-level bringup for Unitree G1 humanoid cloud control: combines the
     unitree_g1_bringup inference graph (AGILE + GR00T), humanoid task action
