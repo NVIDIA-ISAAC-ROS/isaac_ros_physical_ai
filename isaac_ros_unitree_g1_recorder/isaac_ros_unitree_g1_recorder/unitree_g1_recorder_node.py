@@ -46,12 +46,7 @@ from composition_interfaces.srv import LoadNode, UnloadNode
 from geometry_msgs.msg import PoseStamped, TwistStamped
 from isaac_ros_data_flywheel.msg import RecordData, TopicStamp
 from isaac_ros_deploy_interfaces.msg import JointCommand
-from rcl_interfaces.msg import (
-    Parameter as ParameterMsg,
-    ParameterType,
-    ParameterValue,
-    SetParametersResult,
-)
+from rcl_interfaces.msg import SetParametersResult
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import (
@@ -93,8 +88,6 @@ class UnitreeG1RecorderNode(Node):
                                '/realsense_d435_rgb/color/image_raw')
         self.declare_parameter('camera_info_topic',
                                '/realsense_d435_rgb/color/camera_info')
-        self.declare_parameter('camera_width', 640)
-        self.declare_parameter('camera_height', 480)
         self.declare_parameter('joint_states_topic', '/joint_states')
         self.declare_parameter('imu_topic', '/imu_sensor_broadcaster/imu')
         self.declare_parameter('output_dir', '/workspaces/isaac_ros-dev/recordings')
@@ -106,8 +99,6 @@ class UnitreeG1RecorderNode(Node):
         self._camera_topic = self.get_parameter('camera_topic').value
         self._camera_raw_topic = self.get_parameter('camera_raw_topic').value
         self._camera_info_topic = self.get_parameter('camera_info_topic').value
-        self._camera_width = self.get_parameter('camera_width').value
-        self._camera_height = self.get_parameter('camera_height').value
         self._joint_states_topic = self.get_parameter('joint_states_topic').value
         self._imu_topic = self.get_parameter('imu_topic').value
         base_dir = Path(self.get_parameter('output_dir').value).expanduser()
@@ -489,18 +480,6 @@ class UnitreeG1RecorderNode(Node):
         req.plugin_name = (
             'nvidia::isaac_ros::h264_encoder::EncoderNode')
         req.node_name = 'h264_encoder'
-        req.parameters = [
-            ParameterMsg(
-                name='input_width',
-                value=ParameterValue(
-                    type=ParameterType.PARAMETER_INTEGER,
-                    integer_value=self._camera_width)),
-            ParameterMsg(
-                name='input_height',
-                value=ParameterValue(
-                    type=ParameterType.PARAMETER_INTEGER,
-                    integer_value=self._camera_height)),
-        ]
         req.remap_rules = [
             f'image_raw:={self._camera_raw_topic}',
             f'image_compressed:={self._camera_topic}',

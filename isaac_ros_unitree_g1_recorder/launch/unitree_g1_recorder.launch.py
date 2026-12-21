@@ -98,16 +98,6 @@ def generate_launch_description():
             description='CameraInfo topic (intrinsics / distortion), recorded in bag.',
         ),
         DeclareLaunchArgument(
-            'camera_width',
-            default_value='640',
-            description='Camera image width in pixels.',
-        ),
-        DeclareLaunchArgument(
-            'camera_height',
-            default_value='480',
-            description='Camera image height in pixels.',
-        ),
-        DeclareLaunchArgument(
             'imu_topic',
             default_value='/imu_sensor_broadcaster/imu',
             description='IMU topic providing body orientation and angular velocity.',
@@ -131,8 +121,6 @@ def _launch_setup(context, *args, **kwargs):
     camera_raw_topic = LaunchConfiguration('camera_raw_topic').perform(context)
     camera_compressed_topic = LaunchConfiguration('camera_compressed_topic').perform(context)
     camera_info_topic = LaunchConfiguration('camera_info_topic').perform(context)
-    camera_width = LaunchConfiguration('camera_width').perform(context)
-    camera_height = LaunchConfiguration('camera_height').perform(context)
     imu_topic = LaunchConfiguration('imu_topic').perform(context)
     use_sim_time = (
         LaunchConfiguration('use_sim_time').perform(context).lower() == 'true'
@@ -157,8 +145,6 @@ def _launch_setup(context, *args, **kwargs):
             'camera_topic': camera_compressed_topic,
             'camera_raw_topic': camera_raw_topic,
             'camera_info_topic': camera_info_topic,
-            'camera_width': int(camera_width),
-            'camera_height': int(camera_height),
             'imu_topic': imu_topic,
             'output_dir': output_dir,
             'encoder_container_name': '/h264_encoder_container',
